@@ -1,0 +1,249 @@
+<!--  https://claude.ai/chat/  -->
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test Video-js</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/video.js/7.20.3/video-js.min.css" rel="stylesheet"> 
+
+<style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: #eae5e5;
+        }
+
+/* Header Styling */
+.header {font-size: 1.5rem;
+  background-color: #6a71e1;
+  color: white;
+  text-align: center;
+  padding: 0.3rem;
+}
+
+
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0px;
+            padding-bottom: 9px; //80px;
+        }
+
+       // h1 {
+            color: #0010ffde;
+            font-size: 2.5rem;
+            //margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .input-container {
+            display: flex;
+            width:  100%;
+            max-width: 800px;
+            padding: 10px;
+            gap: 5px; //10px;
+            margin-bottom: 5px;  //30px;
+            flex-wrap: wrap;
+        }
+
+        #urlInput {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 15px;
+            border: 1px solid #007bff;
+            border-radius: 8px;
+            font-size: 16px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            outline: none;
+            transition: box-shadow 0.3s ease;
+        }
+
+        #urlInput:focus {
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        #streamBtn {
+            padding: 12px 30px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        #streamBtn:hover {
+            background-color: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        #streamBtn:active {
+            transform: translateY(0);
+        }
+
+        .video-container {
+            width: 98%;
+            max-width: 800px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: #000;
+        }
+
+        .video-js {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16/9;
+        }
+
+        footer {
+           // position: sticky;
+            bottom: 0;
+            width: 100%;
+            background: #0010ffde;
+            color: white;
+            text-align: center;
+            padding: 10px; //15px;
+            backdrop-filter: blur(10px);
+        }
+
+        footer p {
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .input-container {
+                flex-direction: column;
+                gap: 5px; //10px;
+            }
+
+            #urlInput {
+                width: 100%;
+            }
+
+            #streamBtn {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+
+            .container {
+             padding: 5px;
+            padding-bottom: 140px;
+            }
+
+            footer p {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="header"><h3>Test Video-js Player</h3></header>
+
+
+    <div class="container">
+        <!-- <h1>Test Video-js Player</h1> -->
+        
+        <div class="input-container">
+            <input 
+                type="url" 
+                id="urlInput" 
+                placeholder="Enter stream URL" 
+                value="https://live-hls-web-aja.getaj.net/AJA/04.m3u8"
+            >
+            <button id="streamBtn">Stream</button>
+        </div>
+
+        <div class="video-container">
+            <video id="videoPlayer" class="video-js vjs-default-skin vjs-big-play-centered" controls preload="auto">
+                <p class="vjs-no-js">
+                    To view this video please enable JavaScript, and consider upgrading to a web browser that supports HTML5 video
+                </p>
+            </video>
+        </div>
+    </div><br/>
+
+    <footer>
+        <p>&copy; 2025 Video Streaming Player | Built with Video.js</p>
+    </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/video.js/7.20.3/video.min.js"></script> 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/videojs-contrib-hls/5.15.0/videojs-contrib-hls.min.js"></script>
+
+
+    <script>
+        let player;
+
+        // Initialize video player
+        function initPlayer() {
+            if (player) {
+                player.dispose();
+            }
+            player = videojs('videoPlayer', {
+                fluid: true,
+                aspectRatio: '16:9',
+                controls: true,
+                autoplay: false,
+                preload: 'auto'
+            });
+        }
+
+        // Initialize player on page load
+        initPlayer();
+
+        // Stream button click handler
+        document.getElementById('streamBtn').addEventListener('click', function() {
+            const url = document.getElementById('urlInput').value.trim();
+            
+            if (!url) {
+                alert('Please enter a valid stream URL');
+                return;
+            }
+
+            // Set the source and play
+            player.src({
+                src: url,
+                type: 'application/x-mpegURL'
+            });
+            
+            player.ready(function() {
+                player.play().catch(function(error) {
+                    console.error('Playback error:', error);
+                    alert('Error playing stream. Please check the URL and try again.');
+                });
+            });
+        });
+
+        // Allow Enter key to trigger stream
+        document.getElementById('urlInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('streamBtn').click();
+            }
+        });
+    </script>
+</body>
+</html>
