@@ -242,7 +242,26 @@ font-weight: bold;
         linktarget: '_blank'
       }
     };
+/* ------------------------- code Logo text  ------------------------- */
+    // Handle fullscreen detection to keep logo visible
+function moveLogoToFullscreen() {
+  const logo = document.getElementById('logoText');
+  const fullscreenElement = document.fullscreenElement;
 
+  if (fullscreenElement) {
+    fullscreenElement.appendChild(logo); // move inside fullscreen
+    logo.style.position = "absolute";
+  } else {
+    document.body.appendChild(logo); // move back to normal
+    logo.style.position = "fixed";
+  }
+}
+
+// Detect fullscreen changes for all browsers
+['fullscreenchange', 'webkitfullscreenchange', 'mozfullscreenchange', 'msfullscreenchange']
+  .forEach(evt => document.addEventListener(evt, moveLogoToFullscreen));
+     /* ------------------------- code Logo text  ------------------------- */
+    
     /* ------------------------- helpers ------------------------- */
 
     function showError(message) {
